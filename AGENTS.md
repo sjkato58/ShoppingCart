@@ -4,11 +4,11 @@
 This project is a modular Android/Kotlin shopping cart system with domain-driven design, supporting complex discount logic and Firebase integration. The architecture is multi-module, separating domain, data, features, and utilities for clear boundaries and testability.
 
 ## Architecture & Module Boundaries
-- **Domain Layer**: Contains business logic for cart, shop, and discounts. Only one discount per product is allowed. See `modules/domain/` and `modules/domainModels/`.
-- **Data Layer**: Handles persistence and local data sources. See `modules/data/` and `modules/data-base/`.
-- **Features**: UI and feature modules (e.g., `home`, `productlist`) are in `modules/features/`.
-- **Firebase Integration**: Managed via `modules/firebase/`, with Koin DI setup. See `FirebaseConfigManagerImpl.kt` and `InitFirebaseUseCaseImpl.kt`.
-- **Utilities**: Shared helpers and coroutine dispatchers in `modules/utilities/`.
+- **Domain Layer**: Contains business logic for cart, shop, and discounts. Only one discount per product is allowed. See `domain/domain/`, `domain/domain-base/`, and `domain/domain-test/`.
+- **Data Layer**: Handles persistence and local data sources. See `data/data/`, `data/data-base/`, and `data/data-test/`.
+- **Features**: UI and feature modules (e.g., `home`, `productlist`) are in `features/`.
+- **Firebase Integration**: Managed via `core/firebase/`, with Koin DI setup. See `FirebaseConfigManagerImpl.kt` and `InitFirebaseUseCaseImpl.kt`.
+- **Utilities**: Shared helpers and coroutine dispatchers in `core/utilities/`.
 
 ## Dependency Injection
 - Uses **Koin** for DI. All modules register their own Koin modules, aggregated in `DefaultKoinInitializer` (`app/src/main/java/com/mtfuji/sakura/shoppingcart/di/DefaultKoinInitializer.kt`).
@@ -29,7 +29,7 @@ This project is a modular Android/Kotlin shopping cart system with domain-driven
 - **Firebase**: Remote config defaults and fetch/activate logic are handled via flows and coroutines.
 - **Coroutines**: DispatcherProvider abstraction for coroutine context, injected via Koin.
 - **Compose**: UI features use Jetpack Compose, enabled in `build.gradle.kts`.
-- **Module Naming**: All modules are under `modules/`, named by responsibility.
+- **Module Naming**: Core shared modules are under `core/`; feature modules under top-level `features/`; data-related modules under top-level `data/`; domain-related modules under top-level `domain/`.
 
 ## Integration Points
 - **Firebase**: Analytics and Remote Config via `libs.firebase.analytics` and `libs.firebase.config`.
@@ -42,11 +42,11 @@ This project is a modular Android/Kotlin shopping cart system with domain-driven
 - Test pattern: Use `StandardTestDispatcher` and `DispatcherProvider` for coroutine tests.
 
 ## Key Files & Directories
-- `modules/domain/`, `modules/data/`, `modules/features/`, `modules/firebase/`, `modules/utilities/`
+- `domain/` (`domain`, `domain-base`, `domain-test`), `features/` (`home`, `productlist`), `core/` (`firebase`, `m3compose`, `utilities`), and `data/` (`data`, `data-base`, `data-test`)
 - `app/src/main/java/com/mtfuji/sakura/shoppingcart/MyApplication.kt`
 - `app/src/main/java/com/mtfuji/sakura/shoppingcart/di/DefaultKoinInitializer.kt`
-- `modules/firebase/src/main/java/com/mtfuji/sakura/firebase/FirebaseConfigManagerImpl.kt`
-- `modules/firebase/src/main/java/com/mtfuji/sakura/firebase/usecases/InitFirebaseUseCaseImpl.kt`
+- `core/firebase/src/main/java/com/mtfuji/sakura/firebase/FirebaseConfigManagerImpl.kt`
+- `core/firebase/src/main/java/com/mtfuji/sakura/firebase/usecases/InitFirebaseUseCaseImpl.kt`
 
 ## References
 - See [README.md](README.md) for challenge context and discount requirements.

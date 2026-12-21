@@ -11,18 +11,21 @@
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
-            <option value="$PROJECT_DIR$/modules" />
-            <option value="$PROJECT_DIR$/modules/data" />
-            <option value="$PROJECT_DIR$/modules/data-base" />
-            <option value="$PROJECT_DIR$/modules/data-test" />
-            <option value="$PROJECT_DIR$/modules/domain" />
-            <option value="$PROJECT_DIR$/modules/domainModels" />
-            <option value="$PROJECT_DIR$/modules/features" />
-            <option value="$PROJECT_DIR$/modules/features/home" />
-            <option value="$PROJECT_DIR$/modules/features/productlist" />
-            <option value="$PROJECT_DIR$/modules/firebase" />
-            <option value="$PROJECT_DIR$/modules/m3compose" />
-            <option value="$PROJECT_DIR$/modules/utilities" />
+            <option value="$PROJECT_DIR$/data" />
+            <option value="$PROJECT_DIR$/data/data" />
+            <option value="$PROJECT_DIR$/data/data-base" />
+            <option value="$PROJECT_DIR$/data/data-test" />
+            <option value="$PROJECT_DIR$/domain" />
+            <option value="$PROJECT_DIR$/domain/domain" />
+            <option value="$PROJECT_DIR$/domain/domain-base" />
+            <option value="$PROJECT_DIR$/domain/domain-test" />
+            <option value="$PROJECT_DIR$/core" />
+            <option value="$PROJECT_DIR$/features" />
+            <option value="$PROJECT_DIR$/features/home" />
+            <option value="$PROJECT_DIR$/features/productlist" />
+            <option value="$PROJECT_DIR$/core/firebase" />
+            <option value="$PROJECT_DIR$/core/m3compose" />
+            <option value="$PROJECT_DIR$/core/utilities" />
           </set>
         </option>
       </GradleProjectSettings>
