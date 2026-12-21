@@ -42,13 +42,13 @@ fun ErrorScreen(
             ) {
                 Text(
                     modifier = Modifier
-                        .padding(MaterialTheme.dimens.unit4),
+                        .padding(MaterialTheme.dimens.spacing.lg),
                     text = stringResource(R.string.error_title),
                     style = MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.error
                 )
                 Text(
-                    modifier = Modifier.padding(MaterialTheme.dimens.unit4),
+                    modifier = Modifier.padding(MaterialTheme.dimens.spacing.lg),
                     text = errorMessage,
                     style = MaterialTheme.typography.headlineLarge,
                     color = MaterialTheme.colorScheme.error
@@ -57,7 +57,7 @@ fun ErrorScreen(
         }
         Box(
             modifier = Modifier
-                .padding(MaterialTheme.dimens.unit4)
+                .padding(MaterialTheme.dimens.spacing.lg)
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {

@@ -1,6 +1,6 @@
 package com.mtfuji.sakura.data.cart.sources.local
 
-import com.mtfuji.sakura.dataModels.cart.ApiCartItemModel
+import com.mtfuji.sakura.data.cart.models.ApiCartItemModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

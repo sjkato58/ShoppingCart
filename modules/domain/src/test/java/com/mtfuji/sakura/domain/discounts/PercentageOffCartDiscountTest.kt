@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.dataModels.CartItemModel
-import com.mtfuji.sakura.datatest.appleProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
-import com.mtfuji.sakura.datatest.carrotProductModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.datatest.appleProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
+import com.mtfuji.sakura.datatest.carrotProductDataModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 import com.mtfuji.sakura.domain.dummyData.buyTwoGetOneFreeDiscount
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,15 +23,15 @@ class PercentageOffCartDiscountTest {
 
     private val cartList = listOf(
         CartItemModel(
-            product = appleProductModel,
+            product = appleProductDataModel,
             quantity = 4
         ),
         CartItemModel(
-            product = bananaProductModel,
+            product = bananaProductDataModel,
             quantity = 6
         ),
         CartItemModel(
-            product = carrotProductModel,
+            product = carrotProductDataModel,
             quantity = 2
         )
     )
@@ -60,7 +60,7 @@ class PercentageOffCartDiscountTest {
     fun `when the cart percentage discount is not usable then it should not be applied`() =
         runTest(testDispatcher) {
             val appliedDiscountModel = AppliedDiscountModel(
-                productIds = listOf(appleProductModel.id),
+                productIds = listOf(appleProductDataModel.id),
                 discountName = buyTwoGetOneFreeDiscount.name,
                 discountAmount = 2.0,
                 discountPercentage = -1.0

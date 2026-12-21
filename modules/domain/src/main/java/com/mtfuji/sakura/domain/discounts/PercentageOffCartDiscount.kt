@@ -1,6 +1,6 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.dataModels.CartItemModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 
 class PercentageOffCartDiscount(

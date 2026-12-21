@@ -1,8 +1,9 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.dataModels.CartItemModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 
+private const val FREE_ITEM_DIVIDER = 3
 class BuyTwoGetOneFreeDiscount(
     private val productId: String,
     override val rating: Int,
@@ -17,7 +18,7 @@ class BuyTwoGetOneFreeDiscount(
         for (cartItem in cartItemList) {
             if (discountedProductIds.contains(cartItem.product.id).not()
                 && cartItem.product.id == productId) {
-                val freeItems = cartItem.quantity / 3
+                val freeItems = cartItem.quantity / FREE_ITEM_DIVIDER
                 return AppliedDiscountModel(
                     productIds = listOf(cartItem.product.id),
                     discountName = name,

@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.dataModels.CartItemModel
-import com.mtfuji.sakura.datatest.seaSaltStrollerProductModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.datatest.seaSaltStrollerProductDataModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -21,7 +21,7 @@ class SpecificProductDiscountTest {
 
     private val cartList = listOf(
         CartItemModel(
-            product = seaSaltStrollerProductModel,
+            product = seaSaltStrollerProductDataModel,
             quantity = 4
         )
     )
@@ -29,7 +29,7 @@ class SpecificProductDiscountTest {
     @Before
     fun setUp() {
         discount = SpecificProductDiscount(
-            productId = seaSaltStrollerProductModel.id,
+            productId = seaSaltStrollerProductDataModel.id,
             discountPercentage = 40.0,
             rating = 1,
             name = DISCOUNT_NAME
@@ -44,7 +44,7 @@ class SpecificProductDiscountTest {
             //println("result: $result")
             assertTrue(result != null)
             assertEquals(1.6, result!!.discountAmount)
-            assertEquals(listOf(seaSaltStrollerProductModel.id), result.productIds)
+            assertEquals(listOf(seaSaltStrollerProductDataModel.id), result.productIds)
             assertEquals(DISCOUNT_NAME, result.discountName)
             assertEquals(-1.0, result.discountPercentage)
         }
@@ -53,7 +53,7 @@ class SpecificProductDiscountTest {
     fun `when a product has already had a discount applied then this discount should not be applied`() =
         runTest(testDispatcher) {
             val appliedDiscountModel = AppliedDiscountModel(
-                productIds = listOf(seaSaltStrollerProductModel.id),
+                productIds = listOf(seaSaltStrollerProductDataModel.id),
                 discountName = DISCOUNT_NAME,
                 discountAmount = -1.0,
                 discountPercentage = -1.0

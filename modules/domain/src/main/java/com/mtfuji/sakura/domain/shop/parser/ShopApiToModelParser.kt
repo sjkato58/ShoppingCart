@@ -1,6 +1,6 @@
 package com.mtfuji.sakura.domain.shop.parser
 
-import com.mtfuji.sakura.dataModels.shop.ApiProductModel
+import com.mtfuji.sakura.data.shop.models.ApiProductModel
 import com.mtfuji.sakura.domainmodels.shop.ProductModel
 
 fun List<ApiProductModel>.toModel(): List<ProductModel> {

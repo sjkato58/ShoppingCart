@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.domain.usecases
 
-import com.mtfuji.sakura.dataModels.CartItemModel
-import com.mtfuji.sakura.data.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.datatest.appleProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
+import com.mtfuji.sakura.datatest.appleProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,31 +46,31 @@ class GetCartItemsUseCaseImplTest {
     @Test
     fun `when a new product is added to the cart then a new cart item is added with the appropriate information`() =
         runTest(testDispatcher) {
-            repository.addProduct(appleProductModel, 1)
-            repository.addProduct(bananaProductModel, 1)
+            repository.addProduct(appleProductDataModel, 1)
+            repository.addProduct(bananaProductDataModel, 1)
 
             val cartList = useCase.execute()
             advanceUntilIdle()
 
             assertTrue(cartList.isNotEmpty())
-            assertEquals(CartItemModel(appleProductModel, 1), cartList[0])
-            assertEquals(CartItemModel(bananaProductModel, 1), cartList[1])
+            assertEquals(CartItemModel(appleProductDataModel, 1), cartList[0])
+            assertEquals(CartItemModel(bananaProductDataModel, 1), cartList[1])
         }
 
     @Test
     fun `when removing a product from the cart then the product is removed`() =
         runTest(testDispatcher) {
-            repository.addProduct(appleProductModel, 3)
-            repository.addProduct(bananaProductModel, 1)
+            repository.addProduct(appleProductDataModel, 3)
+            repository.addProduct(bananaProductDataModel, 1)
 
             val cartList = useCase.execute()
             advanceUntilIdle()
             assertTrue(cartList.isNotEmpty())
-            assertEquals(CartItemModel(appleProductModel, 3), cartList[0])
-            assertEquals(CartItemModel(bananaProductModel, 1), cartList[1])
+            assertEquals(CartItemModel(appleProductDataModel, 3), cartList[0])
+            assertEquals(CartItemModel(bananaProductDataModel, 1), cartList[1])
 
-            repository.removeProduct(appleProductModel)
-            repository.removeProduct(bananaProductModel)
+            repository.removeProduct(appleProductDataModel)
+            repository.removeProduct(bananaProductDataModel)
 
             val cartList2 = useCase.execute()
             advanceUntilIdle()

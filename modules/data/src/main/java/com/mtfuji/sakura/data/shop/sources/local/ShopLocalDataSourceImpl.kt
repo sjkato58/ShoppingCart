@@ -1,6 +1,6 @@
 package com.mtfuji.sakura.data.shop.sources.local
 
-import com.mtfuji.sakura.dataModels.shop.ApiProductModel
+import com.mtfuji.sakura.data.shop.models.ApiProductModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.withContext
 

@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.dataModels.CartItemModel
-import com.mtfuji.sakura.datatest.appleProductModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.datatest.appleProductDataModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -21,7 +21,7 @@ class BuyTwoGetOneFreeDiscountTest {
 
     private val cartList = listOf(
         CartItemModel(
-            product = appleProductModel,
+            product = appleProductDataModel,
             quantity = 7
         )
     )
@@ -29,7 +29,7 @@ class BuyTwoGetOneFreeDiscountTest {
     @Before
     fun setUp() {
         discount = BuyTwoGetOneFreeDiscount(
-            productId = appleProductModel.id,
+            productId = appleProductDataModel.id,
             rating = 2,
             name = DISCOUNT_NAME
         )
@@ -43,7 +43,7 @@ class BuyTwoGetOneFreeDiscountTest {
             //println("result: $result")
             assertTrue(result != null)
             assertEquals(1.5, result.discountAmount)
-            assertEquals(listOf(appleProductModel.id), result.productIds)
+            assertEquals(listOf(appleProductDataModel.id), result.productIds)
             assertEquals(DISCOUNT_NAME, result.discountName)
             assertEquals(-1.0, result.discountPercentage)
         }
@@ -52,7 +52,7 @@ class BuyTwoGetOneFreeDiscountTest {
     fun `when a product has already had a discount applied then this discount should not be applied`() =
         runTest(testDispatcher) {
             val appliedDiscountModel = AppliedDiscountModel(
-                productIds = listOf(appleProductModel.id),
+                productIds = listOf(appleProductDataModel.id),
                 discountName = BundleDiscountTest.DISCOUNT_NAME,
                 discountAmount = -1.0,
                 discountPercentage = -1.0

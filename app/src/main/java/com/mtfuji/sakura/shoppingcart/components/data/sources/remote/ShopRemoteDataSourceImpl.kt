@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.shoppingcart.components.data.sources.remote
 
 import com.mtfuji.sakura.data.shop.sources.remote.ShopRemoteDataSource
-import com.mtfuji.sakura.dataModels.shop.ApiProductModel
+import com.mtfuji.sakura.data.shop.models.ApiProductModel
 import com.mtfuji.sakura.firebase.FirebaseConfigManager
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.withContext

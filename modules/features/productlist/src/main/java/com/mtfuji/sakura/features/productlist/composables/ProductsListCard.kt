@@ -17,7 +17,7 @@ fun ProductsListCard(
 ) {
     Card(
         modifier = Modifier
-            .padding(MaterialTheme.dimens.unit3)
+            .padding(MaterialTheme.dimens.spacing.md)
             .clickable { onItemSelected(item.id) },
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer

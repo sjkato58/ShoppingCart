@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.domain.usecases
 
-import com.mtfuji.sakura.dataModels.CartItemModel
-import com.mtfuji.sakura.data.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.datatest.appleProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
+import com.mtfuji.sakura.datatest.appleProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,22 +46,22 @@ class ReduceProductQuantityFromCartUseCaseImplTest {
     @Test
     fun `when reducing a products quantity then the product quantity should be reduced appropriately`() =
         runTest(testDispatcher) {
-            repository.addProduct(appleProductModel, 3)
-            repository.addProduct(bananaProductModel, 1)
+            repository.addProduct(appleProductDataModel, 3)
+            repository.addProduct(bananaProductDataModel, 1)
 
             val cartList = repository.getItems()
             advanceUntilIdle()
             assertTrue(cartList.isNotEmpty())
-            assertEquals(CartItemModel(appleProductModel, 3), cartList[0])
-            assertEquals(CartItemModel(bananaProductModel, 1), cartList[1])
+            assertEquals(CartItemModel(appleProductDataModel, 3), cartList[0])
+            assertEquals(CartItemModel(bananaProductDataModel, 1), cartList[1])
 
-            useCase.execute(appleProductModel)
-            useCase.execute(bananaProductModel)
+            useCase.execute(appleProductDataModel)
+            useCase.execute(bananaProductDataModel)
 
             val cartList2 = repository.getItems()
             advanceUntilIdle()
 
             assertTrue(cartList2.isNotEmpty())
-            assertEquals(CartItemModel(appleProductModel, 2), cartList2[0])
+            assertEquals(CartItemModel(appleProductDataModel, 2), cartList2[0])
         }
 }

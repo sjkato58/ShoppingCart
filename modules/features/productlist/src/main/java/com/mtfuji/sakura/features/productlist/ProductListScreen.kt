@@ -63,7 +63,7 @@ fun ProductListItem(
     Text(
         text = product.name,
         modifier = Modifier
-            .padding(MaterialTheme.dimens.unit4)
+            .padding(MaterialTheme.dimens.spacing.lg)
             .fillMaxWidth(),
         style = MaterialTheme.typography.bodyLarge
     )

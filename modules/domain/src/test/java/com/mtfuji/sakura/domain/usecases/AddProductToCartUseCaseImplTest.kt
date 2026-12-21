@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.domain.usecases
 
-import com.mtfuji.sakura.dataModels.CartItemModel
-import com.mtfuji.sakura.data.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.datatest.appleProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
+import com.mtfuji.sakura.datatest.appleProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,14 +46,14 @@ class AddProductToCartUseCaseImplTest {
     @Test
     fun `when a new product is added to the cart then a new cart item is added with the appropriate information`() =
         runTest(testDispatcher) {
-            usecase.execute(appleProductModel, 1)
-            usecase.execute(bananaProductModel, 1)
+            usecase.execute(appleProductDataModel, 1)
+            usecase.execute(bananaProductDataModel, 1)
 
             val cartList = repository.getItems()
             advanceUntilIdle()
 
             assertTrue(cartList.isNotEmpty())
-            assertEquals(CartItemModel(appleProductModel, 1), cartList[0])
-            assertEquals(CartItemModel(bananaProductModel, 1), cartList[1])
+            assertEquals(CartItemModel(appleProductDataModel, 1), cartList[0])
+            assertEquals(CartItemModel(bananaProductDataModel, 1), cartList[1])
         }
 }

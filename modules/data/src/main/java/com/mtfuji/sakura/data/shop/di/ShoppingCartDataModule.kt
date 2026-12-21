@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.data.shop.di
 
-import com.mtfuji.sakura.data.shop.ShoppingItemsRepository
-import com.mtfuji.sakura.data.shop.ShoppingItemsRepositoryImpl
+import com.mtfuji.sakura.data.shop.repositories.ShoppingItemsRepository
+import com.mtfuji.sakura.data.shop.repositories.ShoppingItemsRepositoryImpl
 import com.mtfuji.sakura.data.shop.sources.local.ShopLocalDataSource
 import com.mtfuji.sakura.data.shop.sources.local.ShopLocalDataSourceImpl
 import org.koin.core.module.dsl.singleOf

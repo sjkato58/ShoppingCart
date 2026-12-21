@@ -1,12 +1,12 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.data.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.dataModels.ProductModel
-import com.mtfuji.sakura.datatest.appleProductModel
-import com.mtfuji.sakura.datatest.baconLettuceTomatoProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
-import com.mtfuji.sakura.datatest.carrotProductModel
-import com.mtfuji.sakura.datatest.seaSaltStrollerProductModel
+import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
+import com.mtfuji.sakura.data.shop.models.ProductDataModel
+import com.mtfuji.sakura.datatest.appleProductDataModel
+import com.mtfuji.sakura.datatest.baconLettuceTomatoProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
+import com.mtfuji.sakura.datatest.carrotProductDataModel
+import com.mtfuji.sakura.datatest.seaSaltStrollerProductDataModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 import com.mtfuji.sakura.domain.dummyData.bundleDiscount
 import com.mtfuji.sakura.domain.dummyData.buyTwoGetOneFreeDiscount
@@ -53,9 +53,9 @@ class DiscountManagerImplTest {
         runTest(dispatcherProvider.io) {
             populateCartRepository(
                 listOf(
-                    Pair(appleProductModel, 1),
-                    Pair(bananaProductModel, 1),
-                    Pair(carrotProductModel, 4)
+                    Pair(appleProductDataModel, 1),
+                    Pair(bananaProductDataModel, 1),
+                    Pair(carrotProductDataModel, 4)
                 )
             )
             initDiscountManager(
@@ -82,8 +82,8 @@ class DiscountManagerImplTest {
         runTest(dispatcherProvider.io) {
             populateCartRepository(
                 listOf(
-                    Pair(appleProductModel, 5),
-                    Pair(bananaProductModel, 1)
+                    Pair(appleProductDataModel, 5),
+                    Pair(bananaProductDataModel, 1)
                 )
             )
             initDiscountManager(
@@ -94,7 +94,7 @@ class DiscountManagerImplTest {
             println("result: $result")
 
             val expected = AppliedDiscountModel(
-                listOf(appleProductModel.id),
+                listOf(appleProductDataModel.id),
                 buyTwoGetOneFreeDiscount.name,
                 0.75,
                 -1.0
@@ -110,8 +110,8 @@ class DiscountManagerImplTest {
         runTest(dispatcherProvider.io) {
             populateCartRepository(
                 listOf(
-                    Pair(seaSaltStrollerProductModel, 4),
-                    Pair(appleProductModel, 2)
+                    Pair(seaSaltStrollerProductDataModel, 4),
+                    Pair(appleProductDataModel, 2)
                 )
             )
             initDiscountManager(
@@ -122,7 +122,7 @@ class DiscountManagerImplTest {
             println("result: $result")
 
             val expected = AppliedDiscountModel(
-                listOf(seaSaltStrollerProductModel.id),
+                listOf(seaSaltStrollerProductDataModel.id),
                 specificProductDiscount.name,
                 1.6,
                 -1.0
@@ -138,9 +138,9 @@ class DiscountManagerImplTest {
         runTest(dispatcherProvider.io) {
             populateCartRepository(
                 listOf(
-                    Pair(seaSaltStrollerProductModel, 3),
-                    Pair(baconLettuceTomatoProductModel, 2),
-                    Pair(bananaProductModel, 3)
+                    Pair(seaSaltStrollerProductDataModel, 3),
+                    Pair(baconLettuceTomatoProductDataModel, 2),
+                    Pair(bananaProductDataModel, 3)
                 )
             )
             initDiscountManager(
@@ -152,9 +152,9 @@ class DiscountManagerImplTest {
 
             val expected = AppliedDiscountModel(
                 listOf(
-                    bananaProductModel.id,
-                    seaSaltStrollerProductModel.id,
-                    baconLettuceTomatoProductModel.id
+                    bananaProductDataModel.id,
+                    seaSaltStrollerProductDataModel.id,
+                    baconLettuceTomatoProductDataModel.id
                 ),
                 bundleDiscount.name,
                 3.5,
@@ -171,10 +171,10 @@ class DiscountManagerImplTest {
         runTest(dispatcherProvider.io) {
             populateCartRepository(
                 listOf(
-                    Pair(appleProductModel, 5),
-                    Pair(seaSaltStrollerProductModel, 1),
-                    Pair(bananaProductModel, 3),
-                    Pair(baconLettuceTomatoProductModel, 1)
+                    Pair(appleProductDataModel, 5),
+                    Pair(seaSaltStrollerProductDataModel, 1),
+                    Pair(bananaProductDataModel, 3),
+                    Pair(baconLettuceTomatoProductDataModel, 1)
                 )
             )
             initDiscountManager(
@@ -186,16 +186,16 @@ class DiscountManagerImplTest {
 
             val expected = AppliedDiscountModel(
                 listOf(
-                    bananaProductModel.id,
-                    seaSaltStrollerProductModel.id,
-                    baconLettuceTomatoProductModel.id
+                    bananaProductDataModel.id,
+                    seaSaltStrollerProductDataModel.id,
+                    baconLettuceTomatoProductDataModel.id
                 ),
                 bundleDiscount.name,
                 1.75,
                 -1.0
             )
             val expected2 = AppliedDiscountModel(
-                listOf(appleProductModel.id),
+                listOf(appleProductDataModel.id),
                 buyTwoGetOneFreeDiscount.name,
                 0.75,
                 -1.0
@@ -212,10 +212,10 @@ class DiscountManagerImplTest {
         runTest(dispatcherProvider.io) {
             populateCartRepository(
                 listOf(
-                    Pair(appleProductModel, 5),
-                    Pair(seaSaltStrollerProductModel, 2),
-                    Pair(bananaProductModel, 3),
-                    Pair(baconLettuceTomatoProductModel, 1)
+                    Pair(appleProductDataModel, 5),
+                    Pair(seaSaltStrollerProductDataModel, 2),
+                    Pair(bananaProductDataModel, 3),
+                    Pair(baconLettuceTomatoProductDataModel, 1)
                 )
             )
             initDiscountManager(
@@ -232,16 +232,16 @@ class DiscountManagerImplTest {
 
             val expected = AppliedDiscountModel(
                 listOf(
-                    bananaProductModel.id,
-                    seaSaltStrollerProductModel.id,
-                    baconLettuceTomatoProductModel.id
+                    bananaProductDataModel.id,
+                    seaSaltStrollerProductDataModel.id,
+                    baconLettuceTomatoProductDataModel.id
                 ),
                 bundleDiscount.name,
                 1.75,
                 -1.0
             )
             val expected2 = AppliedDiscountModel(
-                listOf(appleProductModel.id),
+                listOf(appleProductDataModel.id),
                 buyTwoGetOneFreeDiscount.name,
                 0.75,
                 -1.0
@@ -254,7 +254,7 @@ class DiscountManagerImplTest {
         }
 
     private suspend fun populateCartRepository(
-        productsToAdd: List<Pair<ProductModel, Int>>
+        productsToAdd: List<Pair<ProductDataModel, Int>>
     ) {
         productsToAdd.forEach { pair ->
             repository.addProduct(pair.first, pair.second)

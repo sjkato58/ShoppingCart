@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.domain.usecases
 
-import com.mtfuji.sakura.dataModels.ProductModel
+import com.mtfuji.sakura.data.shop.models.ProductDataModel
 
 interface ReduceProductQuantityFromCartUseCase {
-    suspend fun execute(productModel: ProductModel, quantity: Int = 1)
+    suspend fun execute(productDataModel: ProductDataModel, quantity: Int = 1)
 }

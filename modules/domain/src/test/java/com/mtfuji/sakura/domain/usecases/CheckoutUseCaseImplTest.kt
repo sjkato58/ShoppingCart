@@ -5,11 +5,11 @@ import com.mtfuji.sakura.domain.dummyData.bundleDiscount
 import com.mtfuji.sakura.domain.dummyData.buyTwoGetOneFreeDiscount
 import com.mtfuji.sakura.domain.dummyData.percentageOffCartDiscount
 import com.mtfuji.sakura.domain.dummyData.specificProductDiscount
-import com.mtfuji.sakura.data.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.datatest.appleProductModel
-import com.mtfuji.sakura.datatest.baconLettuceTomatoProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
-import com.mtfuji.sakura.datatest.seaSaltStrollerProductModel
+import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
+import com.mtfuji.sakura.datatest.appleProductDataModel
+import com.mtfuji.sakura.datatest.baconLettuceTomatoProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
+import com.mtfuji.sakura.datatest.seaSaltStrollerProductDataModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
@@ -63,25 +63,25 @@ class CheckoutUseCaseImplTest {
 
     @Test
     fun `when applying multiple discounts and one is to be ignored then the cart should apply those that apply appropriately`() = runTest(dispatcherProvider.io) {
-        repository.addProduct(appleProductModel, 5)
-        repository.addProduct(seaSaltStrollerProductModel, 2)
-        repository.addProduct(bananaProductModel, 3)
-        repository.addProduct(baconLettuceTomatoProductModel, 1)
+        repository.addProduct(appleProductDataModel, 5)
+        repository.addProduct(seaSaltStrollerProductDataModel, 2)
+        repository.addProduct(bananaProductDataModel, 3)
+        repository.addProduct(baconLettuceTomatoProductDataModel, 1)
         val result = discountManager.calculateTotalDiscount()
         advanceUntilIdle()
         println("result: $result")
         val expected = AppliedDiscountModel(
             listOf(
-                bananaProductModel.id,
-                seaSaltStrollerProductModel.id,
-                baconLettuceTomatoProductModel.id
+                bananaProductDataModel.id,
+                seaSaltStrollerProductDataModel.id,
+                baconLettuceTomatoProductDataModel.id
             ),
             bundleDiscount.name,
             1.75,
             -1.0
         )
         val expected2 = AppliedDiscountModel(
-            listOf(appleProductModel.id),
+            listOf(appleProductDataModel.id),
             buyTwoGetOneFreeDiscount.name,
             0.75,
             -1.0

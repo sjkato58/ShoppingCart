@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.domain.dummyData
 
-import com.mtfuji.sakura.datatest.appleProductModel
-import com.mtfuji.sakura.datatest.baconLettuceTomatoProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
-import com.mtfuji.sakura.datatest.seaSaltStrollerProductModel
+import com.mtfuji.sakura.datatest.appleProductDataModel
+import com.mtfuji.sakura.datatest.baconLettuceTomatoProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
+import com.mtfuji.sakura.datatest.seaSaltStrollerProductDataModel
 import com.mtfuji.sakura.domain.discounts.BundleDiscount
 import com.mtfuji.sakura.domain.discounts.BuyTwoGetOneFreeDiscount
 import com.mtfuji.sakura.domain.discounts.PercentageOffCartDiscount
@@ -11,9 +11,9 @@ import com.mtfuji.sakura.domain.discounts.SpecificProductDiscount
 
 val bundleDiscount = BundleDiscount(
     productIds = listOf(
-        bananaProductModel.id,
-        seaSaltStrollerProductModel.id,
-        baconLettuceTomatoProductModel.id
+        bananaProductDataModel.id,
+        seaSaltStrollerProductDataModel.id,
+        baconLettuceTomatoProductDataModel.id
     ),
     bundlePrice = 3.0,
     rating = 3,
@@ -21,7 +21,7 @@ val bundleDiscount = BundleDiscount(
 )
 
 val buyTwoGetOneFreeDiscount = BuyTwoGetOneFreeDiscount(
-    productId = appleProductModel.id,
+    productId = appleProductDataModel.id,
     rating = 2,
     name = "Buy 2 get 1 free Discount"
 )
@@ -33,7 +33,7 @@ val percentageOffCartDiscount = PercentageOffCartDiscount(
 )
 
 val specificProductDiscount = SpecificProductDiscount(
-    productId = seaSaltStrollerProductModel.id,
+    productId = seaSaltStrollerProductDataModel.id,
     discountPercentage = 40.0,
     rating = 1,
     name = "Specific Product Discount"

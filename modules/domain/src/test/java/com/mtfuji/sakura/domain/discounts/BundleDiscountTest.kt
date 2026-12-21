@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.dataModels.CartItemModel
-import com.mtfuji.sakura.datatest.baconLettuceTomatoProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
-import com.mtfuji.sakura.datatest.seaSaltStrollerProductModel
+import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.datatest.baconLettuceTomatoProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
+import com.mtfuji.sakura.datatest.seaSaltStrollerProductDataModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -23,15 +23,15 @@ class BundleDiscountTest {
 
     private val cartList = listOf(
         CartItemModel(
-            product = bananaProductModel,
+            product = bananaProductDataModel,
             quantity = 3
         ),
         CartItemModel(
-            product = baconLettuceTomatoProductModel,
+            product = baconLettuceTomatoProductDataModel,
             quantity = 3
         ),
         CartItemModel(
-            product = seaSaltStrollerProductModel,
+            product = seaSaltStrollerProductDataModel,
             quantity = 2
         )
     )
@@ -40,9 +40,9 @@ class BundleDiscountTest {
     fun setUp() {
         discount = BundleDiscount(
             productIds = listOf(
-                bananaProductModel.id,
-                baconLettuceTomatoProductModel.id,
-                seaSaltStrollerProductModel.id
+                bananaProductDataModel.id,
+                baconLettuceTomatoProductDataModel.id,
+                seaSaltStrollerProductDataModel.id
             ),
             bundlePrice = 3.0,
             rating = 3,
@@ -57,9 +57,9 @@ class BundleDiscountTest {
             advanceUntilIdle()
             //println("result: $result")
             val productIdList = listOf(
-                bananaProductModel.id,
-                baconLettuceTomatoProductModel.id,
-                seaSaltStrollerProductModel.id
+                bananaProductDataModel.id,
+                baconLettuceTomatoProductDataModel.id,
+                seaSaltStrollerProductDataModel.id
             )
             assertTrue(result != null)
             assertEquals(3.5, result.discountAmount)
@@ -72,7 +72,7 @@ class BundleDiscountTest {
     fun `when a product has already had a discount applied then this discount should not be applied`() =
         runTest(testDispatcher) {
             val appliedDiscountModel = AppliedDiscountModel(
-                productIds = listOf(bananaProductModel.id),
+                productIds = listOf(bananaProductDataModel.id),
                 discountName = DISCOUNT_NAME,
                 discountAmount = -1.0,
                 discountPercentage = -1.0

@@ -1,6 +1,6 @@
 package com.mtfuji.sakura.domain.shop.usecases
 
-import com.mtfuji.sakura.data.shop.ShoppingItemsRepository
+import com.mtfuji.sakura.data.shop.repositories.ShoppingItemsRepository
 import com.mtfuji.sakura.domain.shop.parser.toModel
 import com.mtfuji.sakura.domainmodels.shop.ProductModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 
+@Suppress("TooGenericExceptionCaught")// TODO handle specific exceptions
 class GetProductListUseCaseImpl(
     private val dispatcherProvider: DispatcherProvider,
     private val repository: ShoppingItemsRepository

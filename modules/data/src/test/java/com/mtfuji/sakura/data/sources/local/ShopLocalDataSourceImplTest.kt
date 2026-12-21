@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.data.sources.local
 
 import com.mtfuji.sakura.data.shop.sources.local.ShopLocalDataSourceImpl
-import com.mtfuji.sakura.dataModels.shop.ApiProductModel
+import com.mtfuji.sakura.data.shop.models.ApiProductModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -37,7 +37,9 @@ class ShopLocalDataSourceImplTest {
         const val PRODUCT_DESCRIPTION = "Pink Lady, Single, Fresh and firm"
         const val PRODUCT_IMAGE = "misc"
         const val PRODUCT_CATEGORY = "Fruit"
-        const val PRODUCT_LIST_VALUE = "[{\"id\":\"$PRODUCT_ID\",\"name\":\"$PRODUCT_NAME\",\"price\":$PRODUCT_PRICE,\"description\":\"$PRODUCT_DESCRIPTION\",\"imageUrl\":\"$PRODUCT_IMAGE\",\"category\":\"$PRODUCT_CATEGORY\"}]"
+        const val PRODUCT_LIST_VALUE = "[{\"id\":\"$PRODUCT_ID\",\"name\":\"$PRODUCT_NAME\"," +
+                "\"price\":$PRODUCT_PRICE,\"description\":\"$PRODUCT_DESCRIPTION\"," +
+                "\"imageUrl\":\"$PRODUCT_IMAGE\",\"category\":\"$PRODUCT_CATEGORY\"}]"
     }
 
     private val exampleProduct = ApiProductModel(
@@ -57,7 +59,8 @@ class ShopLocalDataSourceImplTest {
     }
 
     @Test
-    fun `when data is saved to the data source then the source will return that data upon requerst`() = runTest(testDispatcher) {
+    fun `when data is saved to the data source then the source will return that data upon request`() =
+        runTest(testDispatcher) {
         val exampleList = listOf(exampleProduct)
         dataSource.setShoppingData(exampleList)
         advanceUntilIdle()

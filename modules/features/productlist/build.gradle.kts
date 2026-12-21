@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.detekt.gradle.plugin)
 }
 
 kotlin {
@@ -50,7 +51,7 @@ dependencies {
     implementation(libs.material)
 
     implementation(projects.modules.data)
-    implementation(projects.modules.dataModels)
+    implementation(project(":modules:data-base"))
     implementation(projects.modules.domain)
     implementation(projects.modules.domainModels)
     implementation(projects.modules.m3compose)

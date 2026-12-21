@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.domain.usecases
 
-import com.mtfuji.sakura.dataModels.CartItemModel
-import com.mtfuji.sakura.data.repositories.CartRepository
+import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.data.cart.repositories.CartRepository
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.withContext
 

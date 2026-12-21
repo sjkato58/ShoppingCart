@@ -8,6 +8,9 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
@@ -55,6 +58,8 @@ private val DarkColorScheme = darkColorScheme(
     onError = md_theme_light_onError
 )
 
+private val LocalDimens = staticCompositionLocalOf { AppDimens() }
+
 @Composable
 fun ShoppingCartTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -71,12 +76,18 @@ fun ShoppingCartTheme(
         else -> LightColorScheme
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    CompositionLocalProvider(
+        LocalDimens provides AppDimens()
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }
 
-val MaterialTheme.dimens: Dimens
-    get() = Dimens()
+val MaterialTheme.dimens: AppDimens
+    @Composable
+    @ReadOnlyComposable
+    get() = LocalDimens.current

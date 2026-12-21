@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.domain.usecases
 
-import com.mtfuji.sakura.dataModels.ProductModel
-import com.mtfuji.sakura.data.repositories.CartRepository
+import com.mtfuji.sakura.data.shop.models.ProductDataModel
+import com.mtfuji.sakura.data.cart.repositories.CartRepository
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.withContext
 
@@ -9,9 +9,9 @@ class RemoveProductFromCartUseCaseImpl(
     private val dispatcherProvider: DispatcherProvider,
     private val cartRepository: CartRepository
 ): RemoveProductFromCartUseCase {
-    override suspend fun execute(productModel: ProductModel) {
+    override suspend fun execute(productDataModel: ProductDataModel) {
         withContext(dispatcherProvider.io) {
-            cartRepository.removeProduct(productModel)
+            cartRepository.removeProduct(productDataModel)
         }
     }
 }

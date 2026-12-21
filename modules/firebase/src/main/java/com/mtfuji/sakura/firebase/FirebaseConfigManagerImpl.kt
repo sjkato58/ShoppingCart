@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.firebase
 
 import android.util.Log
+import com.google.firebase.FirebaseException
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
-import kotlinx.coroutines.withContext
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -11,11 +11,11 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.withContext
 
 class FirebaseConfigManagerImpl(
     private val dispatcherProvider: DispatcherProvider
 ): FirebaseConfigManager {
-
     private val remoteConfig: FirebaseRemoteConfig by lazy {
         FirebaseRemoteConfig.getInstance()
     }
@@ -32,7 +32,7 @@ class FirebaseConfigManagerImpl(
     private fun setDefaultsFlow(defaults: Int): Flow<Unit> = callbackFlow {
         try {
             val settings = FirebaseRemoteConfigSettings.Builder()
-                .setMinimumFetchIntervalInSeconds(3600)
+                .setMinimumFetchIntervalInSeconds(FETCH_INTERVAL_TIME)
                 .build()
             remoteConfig.setConfigSettingsAsync(settings)
                 .addOnCompleteListener {  configTask ->
@@ -50,7 +50,7 @@ class FirebaseConfigManagerImpl(
                         close(configTask.exception)
                     }
                 }
-        } catch (ex: Exception) {
+        } catch (ex: FirebaseException) {
             close(ex)
         }
         awaitClose()
@@ -77,7 +77,7 @@ class FirebaseConfigManagerImpl(
                     close(exception)
                 }
 
-        } catch (e: Exception) {
+        } catch (e: FirebaseException) {
             e.printStackTrace()
             close(e)
         }
@@ -86,5 +86,9 @@ class FirebaseConfigManagerImpl(
 
     override suspend fun getConfigValue(value: String): String = withContext(dispatcherProvider.io) {
         remoteConfig.getString(value)
+    }
+
+    companion object {
+        const val FETCH_INTERVAL_TIME = 3600L
     }
 }

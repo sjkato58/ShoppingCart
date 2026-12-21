@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.mtfuji.sakura.m3compose.theme.ShoppingCartTheme
 import com.mtfuji.sakura.m3compose.theme.dimens
 
 @Composable
@@ -35,7 +36,7 @@ fun HomeScreen(
             Text(
                 modifier = Modifier
                     .padding(
-                        vertical = MaterialTheme.dimens.unit4
+                        vertical = MaterialTheme.dimens.spacing.lg
                     ),
                 text = "Welcome to the Shop"
             )
@@ -54,10 +55,8 @@ fun HomeScreen(
 
 @Preview
 @Composable
-private fun HomeScreenPreview(
-
-) {
-    com.mtfuji.sakura.m3compose.theme.ShoppingCartTheme {
+private fun HomeScreenPreview() {
+    ShoppingCartTheme {
         HomeScreen(
             onEnterClicked = {}
         )

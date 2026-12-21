@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.mtfuji.sakura.domain.shop.usecases.GetProductListUseCase
 import com.mtfuji.sakura.domainmodels.shop.ProductModel
 import com.mtfuji.sakura.m3compose.model.UiState
+import com.mtfuji.sakura.utilities.FlowConstants
 import com.mtfuji.sakura.utilities.Outcome
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -17,13 +18,6 @@ class ProductListViewModel(
     private val getProductListUseCase: GetProductListUseCase
 ): ViewModel() {
 
-    val uiState: StateFlow<UiState<List<ProductModel>>> = observeProductList()
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = UiState.Loading
-        )
-
     private fun observeProductList(): Flow<UiState<List<ProductModel>>> {
         return getProductListUseCase.getProducts()
             .map { outcome ->
@@ -34,4 +28,11 @@ class ProductListViewModel(
             }
             .catch { emit(UiState.Error(it)) }
     }
+
+    val uiState: StateFlow<UiState<List<ProductModel>>> = observeProductList()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(FlowConstants.STOP_TIMEOUT_MILLIS),
+            initialValue = UiState.Loading
+        )
 }

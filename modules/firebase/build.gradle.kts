@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.services)
+    alias(libs.plugins.detekt.gradle.plugin)
 }
 
 kotlin {
@@ -43,7 +44,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines)
     implementation(libs.kotlinx.serialization.json)
     implementation(projects.modules.data)
-    implementation(projects.modules.dataModels)
+    implementation(project(":modules:data-base"))
     implementation(projects.modules.utilities)
 
     testImplementation(libs.junit)

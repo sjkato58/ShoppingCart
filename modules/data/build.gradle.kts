@@ -1,6 +1,7 @@
 plugins {
     id("java-library")
     alias(libs.plugins.jetbrains.kotlin.jvm)
+    alias(libs.plugins.detekt.gradle.plugin)
 }
 
 kotlin {
@@ -10,12 +11,12 @@ kotlin {
 dependencies {
     implementation(libs.kotlinx.coroutines)
     implementation(libs.koin)
-    implementation(projects.modules.dataModels)
+    implementation(project(":modules:data-base"))
     api(projects.modules.utilities)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
-    testImplementation(projects.modules.dataTest)
+    testImplementation(project(":modules:data-test"))
 
     testImplementation(libs.kotlinx.coroutines.test)
 }

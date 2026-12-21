@@ -26,8 +26,8 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(
     ":app",
     ":modules:data",
-    ":modules:dataModels",
-    ":modules:dataTest",
+    ":modules:data-base",
+    ":modules:data-test",
     ":modules:domain",
     ":modules:domainModels",
     ":modules:firebase",

@@ -1,8 +1,8 @@
 package com.mtfuji.sakura.domain.usecases
 
-import com.mtfuji.sakura.data.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.datatest.appleProductModel
-import com.mtfuji.sakura.datatest.bananaProductModel
+import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
+import com.mtfuji.sakura.datatest.appleProductDataModel
+import com.mtfuji.sakura.datatest.bananaProductDataModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -44,12 +44,12 @@ class GetCartTotalCostUseCaseImplTest {
     @Test
     fun `when requesting the total price in the shopping cart then all products are added together appropriately`() =
         runTest(testDispatcher) {
-            repository.addProduct(appleProductModel, 3)
-            repository.addProduct(bananaProductModel, 1)
+            repository.addProduct(appleProductDataModel, 3)
+            repository.addProduct(bananaProductDataModel, 1)
 
             val totalPrice = useCase.execute()
             advanceUntilIdle()
-            val expected = (appleProductModel.price * 3) + (bananaProductModel.price)
+            val expected = (appleProductDataModel.price * 3) + (bananaProductDataModel.price)
             assertEquals(expected, totalPrice)
         }
 }

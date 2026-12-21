@@ -27,7 +27,9 @@ class DummyFirebaseConfigManager(
         this.exception = exception
     }
 
-    override suspend fun setDefaults(defaults: Int) {}
+    override suspend fun setDefaults(defaults: Int) {
+        // TODO - we can add some logic here to simulate the behavior of setting defaults if needed
+    }
 
     override suspend fun fetchAndActivate(): Boolean = withContext(dispatcherProvider.default) {
         exception?.let { throw it }

@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.domain.usecases
 
-import com.mtfuji.sakura.dataModels.ProductModel
+import com.mtfuji.sakura.data.shop.models.ProductDataModel
 
 interface RemoveProductFromCartUseCase {
-    suspend fun execute(productModel: ProductModel)
+    suspend fun execute(productDataModel: ProductDataModel)
 }

@@ -1,11 +1,12 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.data.repositories.CartRepository
+import com.mtfuji.sakura.data.cart.repositories.CartRepository
 import com.mtfuji.sakura.domainmodels.cart.CheckOutPricesModel
 import com.mtfuji.sakura.domainmodels.discounts.AppliedDiscountModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.withContext
 
+private const val PERCENTAGE = 100
 class DiscountManagerImpl(
     private val dispatcherProvider: DispatcherProvider,
     private val discounts: List<Discounts>,
@@ -32,7 +33,9 @@ class DiscountManagerImpl(
             val totalCost = cartRepository.getTotalCost()
             appliedDiscounts.forEach { appliedDiscountModel ->
                 if (appliedDiscountModel.discountPercentage != -1.0) {
-                    totalDiscount = totalCost * (appliedDiscountModel.discountPercentage / 100)
+                    totalDiscount = totalCost * (
+                            appliedDiscountModel.discountPercentage / PERCENTAGE
+                    )
                     return@forEach
                 } else {
                     totalDiscount += appliedDiscountModel.discountAmount
