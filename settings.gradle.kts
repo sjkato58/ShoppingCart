@@ -34,6 +34,6 @@ include(
     ":features:home",
     ":features:productlist",
     ":core:firebase",
-    ":core:m3compose",
+    ":core:ui",
     ":core:utilities"
 )

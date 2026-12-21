@@ -24,7 +24,7 @@
             <option value="$PROJECT_DIR$/features/home" />
             <option value="$PROJECT_DIR$/features/productlist" />
             <option value="$PROJECT_DIR$/core/firebase" />
-            <option value="$PROJECT_DIR$/core/m3compose" />
+            <option value="$PROJECT_DIR$/core/ui" />
             <option value="$PROJECT_DIR$/core/utilities" />
           </set>
         </option>

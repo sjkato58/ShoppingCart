@@ -54,7 +54,7 @@ dependencies {
     implementation(projects.data.dataBase)
     implementation(projects.domain.domain)
     implementation(projects.domain.domainBase)
-    implementation(projects.core.m3compose)
+    implementation(projects.core.ui)
     implementation(projects.core.utilities)
 
     testImplementation(libs.junit)

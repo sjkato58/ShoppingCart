@@ -42,7 +42,7 @@ This project is a modular Android/Kotlin shopping cart system with domain-driven
 - Test pattern: Use `StandardTestDispatcher` and `DispatcherProvider` for coroutine tests.
 
 ## Key Files & Directories
-- `domain/` (`domain`, `domain-base`, `domain-test`), `features/` (`home`, `productlist`), `core/` (`firebase`, `m3compose`, `utilities`), and `data/` (`data`, `data-base`, `data-test`)
+- `domain/` (`domain`, `domain-base`, `domain-test`), `features/` (`home`, `productlist`), `core/` (`firebase`, `ui`, `utilities`), and `data/` (`data`, `data-base`, `data-test`)
 - `app/src/main/java/com/mtfuji/sakura/shoppingcart/MyApplication.kt`
 - `app/src/main/java/com/mtfuji/sakura/shoppingcart/di/DefaultKoinInitializer.kt`
 - `core/firebase/src/main/java/com/mtfuji/sakura/firebase/FirebaseConfigManagerImpl.kt`

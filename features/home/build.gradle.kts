@@ -50,7 +50,7 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     implementation(libs.material)
 
-    implementation(projects.core.m3compose)
+    implementation(projects.core.ui)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
