@@ -9,7 +9,5 @@ kotlin {
 }
 
 dependencies {
-    implementation(projects.data.dataBase)
-    implementation(projects.data.dataTest)
     implementation(projects.domain.domainBase)
 }

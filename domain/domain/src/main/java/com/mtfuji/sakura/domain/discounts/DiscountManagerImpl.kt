@@ -1,6 +1,6 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.data.cart.repositories.CartRepository
+import com.mtfuji.sakura.domain.cart.repositories.CartRepository
 import com.mtfuji.sakura.domain.cart.models.CheckOutPricesModel
 import com.mtfuji.sakura.domain.discounts.models.AppliedDiscountModel
 import com.mtfuji.sakura.utilities.DispatcherProvider

@@ -9,7 +9,6 @@ kotlin {
 }
 
 dependencies {
-    api(projects.data.dataBase)
     api(libs.kotlinx.coroutines)
     api(projects.core.utilities)
 }

@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.data.cart.models.CartItemModel
-import com.mtfuji.sakura.data.test.baconLettuceTomatoProductDataModel
-import com.mtfuji.sakura.data.test.bananaProductDataModel
-import com.mtfuji.sakura.data.test.seaSaltStrollerProductDataModel
+import com.mtfuji.sakura.domain.cart.models.CartItemModel
+import com.mtfuji.sakura.domain.test.baconLettuceTomatoProductDataModel
+import com.mtfuji.sakura.domain.test.bananaProductDataModel
+import com.mtfuji.sakura.domain.test.seaSaltStrollerProductDataModel
 import com.mtfuji.sakura.domain.discounts.models.AppliedDiscountModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher

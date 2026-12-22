@@ -1,9 +1,9 @@
 package com.mtfuji.sakura.domain.cart.usecases
 
-import com.mtfuji.sakura.data.cart.models.CartItemModel
+import com.mtfuji.sakura.domain.cart.models.CartItemModel
 import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.data.test.appleProductDataModel
-import com.mtfuji.sakura.data.test.bananaProductDataModel
+import com.mtfuji.sakura.domain.test.appleProductDataModel
+import com.mtfuji.sakura.domain.test.bananaProductDataModel
 import com.mtfuji.sakura.domain.cart.usecases.RemoveProductFromCartUseCaseImpl
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher

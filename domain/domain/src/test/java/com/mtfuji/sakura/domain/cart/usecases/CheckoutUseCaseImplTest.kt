@@ -6,10 +6,10 @@ import com.mtfuji.sakura.domain.dummyDiscounts.buyTwoGetOneFreeDiscount
 import com.mtfuji.sakura.domain.dummyDiscounts.percentageOffCartDiscount
 import com.mtfuji.sakura.domain.dummyDiscounts.specificProductDiscount
 import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.data.test.appleProductDataModel
-import com.mtfuji.sakura.data.test.baconLettuceTomatoProductDataModel
-import com.mtfuji.sakura.data.test.bananaProductDataModel
-import com.mtfuji.sakura.data.test.seaSaltStrollerProductDataModel
+import com.mtfuji.sakura.domain.test.appleProductDataModel
+import com.mtfuji.sakura.domain.test.baconLettuceTomatoProductDataModel
+import com.mtfuji.sakura.domain.test.bananaProductDataModel
+import com.mtfuji.sakura.domain.test.seaSaltStrollerProductDataModel
 import com.mtfuji.sakura.domain.cart.usecases.CheckoutUseCase
 import com.mtfuji.sakura.domain.cart.usecases.CheckoutUseCaseImpl
 import com.mtfuji.sakura.domain.discounts.models.AppliedDiscountModel

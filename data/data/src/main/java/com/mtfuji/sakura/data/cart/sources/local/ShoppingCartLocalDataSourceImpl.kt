@@ -27,7 +27,7 @@ class ShoppingCartLocalDataSourceImpl(
 
     override suspend fun updateShoppingCartItem(cartItem: ApiCartItemDto) {
         withContext(dispatcherProvider.io) {
-            _items.value.map {
+            _items.value = _items.value.map {
                 if (it.product.id == cartItem.product.id) {
                     cartItem
                 } else it

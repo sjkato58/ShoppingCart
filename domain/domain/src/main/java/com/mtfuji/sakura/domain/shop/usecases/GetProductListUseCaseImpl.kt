@@ -1,7 +1,6 @@
 package com.mtfuji.sakura.domain.shop.usecases
 
-import com.mtfuji.sakura.data.shop.repositories.ShoppingItemsRepository
-import com.mtfuji.sakura.domain.shop.mappers.toModel
+import com.mtfuji.sakura.domain.shop.repositories.ShoppingItemsRepository
 import com.mtfuji.sakura.domain.shop.models.ProductModel
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import com.mtfuji.sakura.utilities.Outcome
@@ -16,7 +15,7 @@ class GetProductListUseCaseImpl(
 ): GetProductListUseCase {
     override fun getProducts(): Flow<Outcome<List<ProductModel>>> = flow {
         try {
-            emit(Outcome.Success(repository.getProducts().toModel()))
+            emit(Outcome.Success(repository.getProducts()))
         } catch (ex: Exception) {
             emit(Outcome.Error(ex))
         }

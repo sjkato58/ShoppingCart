@@ -1,7 +1,7 @@
-package com.mtfuji.sakura.shoppingcart.components.data.sources.remote
+package com.mtfuji.sakura.shoppingcart.data.shop.sources.remote
 
-import com.mtfuji.sakura.data.shop.sources.remote.ShopRemoteDataSource
 import com.mtfuji.sakura.data.shop.dto.ApiProductDto
+import com.mtfuji.sakura.data.shop.sources.remote.ShopRemoteDataSource
 import com.mtfuji.sakura.firebase.FirebaseConfigManager
 import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.withContext
@@ -22,6 +22,6 @@ class ShopRemoteDataSourceImpl(
     }
 
     private fun parseProductListJSON(jsonString: String): List<ApiProductDto> {
-        return Json.decodeFromString(jsonString)
+        return Json.Default.decodeFromString(jsonString)
     }
 }

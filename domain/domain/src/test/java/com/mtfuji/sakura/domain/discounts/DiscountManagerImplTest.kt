@@ -1,12 +1,12 @@
 package com.mtfuji.sakura.domain.discounts
 
 import com.mtfuji.sakura.data.cart.repositories.CartRepositoryImpl
-import com.mtfuji.sakura.data.shop.models.ProductDataModel
-import com.mtfuji.sakura.data.test.appleProductDataModel
-import com.mtfuji.sakura.data.test.baconLettuceTomatoProductDataModel
-import com.mtfuji.sakura.data.test.bananaProductDataModel
-import com.mtfuji.sakura.data.test.carrotProductDataModel
-import com.mtfuji.sakura.data.test.seaSaltStrollerProductDataModel
+import com.mtfuji.sakura.domain.shop.models.ProductModel
+import com.mtfuji.sakura.domain.test.appleProductDataModel
+import com.mtfuji.sakura.domain.test.baconLettuceTomatoProductDataModel
+import com.mtfuji.sakura.domain.test.bananaProductDataModel
+import com.mtfuji.sakura.domain.test.carrotProductDataModel
+import com.mtfuji.sakura.domain.test.seaSaltStrollerProductDataModel
 import com.mtfuji.sakura.domain.discounts.models.AppliedDiscountModel
 import com.mtfuji.sakura.domain.dummyDiscounts.bundleDiscount
 import com.mtfuji.sakura.domain.dummyDiscounts.buyTwoGetOneFreeDiscount
@@ -254,7 +254,7 @@ class DiscountManagerImplTest {
         }
 
     private suspend fun populateCartRepository(
-        productsToAdd: List<Pair<ProductDataModel, Int>>
+        productsToAdd: List<Pair<ProductModel, Int>>
     ) {
         productsToAdd.forEach { pair ->
             repository.addProduct(pair.first, pair.second)

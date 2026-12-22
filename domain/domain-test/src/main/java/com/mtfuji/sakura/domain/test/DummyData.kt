@@ -1,13 +1,13 @@
-package com.mtfuji.sakura.data.test
+package com.mtfuji.sakura.domain.test
 
-import com.mtfuji.sakura.data.shop.models.ProductDataModel
+import com.mtfuji.sakura.domain.shop.models.ProductModel
 
 const val CATEGORY_FRUIT = "Fruit"
 const val CATEGORY_VEGETABLE = "Vegetable"
 const val CATEGORY_CRISP = "Crisp"
 const val CATEGORY_SANDWICH = "Sandwich"
 
-val appleProductDataModel = ProductDataModel(
+val appleProductDataModel = ProductModel(
     id = "12345",
     name = "Apple",
     price = 0.75,
@@ -16,7 +16,7 @@ val appleProductDataModel = ProductDataModel(
     category = CATEGORY_FRUIT
 )
 
-val bananaProductDataModel = ProductDataModel(
+val bananaProductDataModel = ProductModel(
     id = "23451",
     name = "Banana",
     price = 1.25,
@@ -25,7 +25,7 @@ val bananaProductDataModel = ProductDataModel(
     category = CATEGORY_FRUIT
 )
 
-val carrotProductDataModel = ProductDataModel(
+val carrotProductDataModel = ProductModel(
     id = "34512",
     name = "Carrot",
     price = 0.25,
@@ -34,7 +34,7 @@ val carrotProductDataModel = ProductDataModel(
     category = CATEGORY_VEGETABLE
 )
 
-val seaSaltStrollerProductDataModel = ProductDataModel(
+val seaSaltStrollerProductDataModel = ProductModel(
     id = "45123",
     name = "Sea Salt Stroller",
     price = 1.0,
@@ -43,7 +43,7 @@ val seaSaltStrollerProductDataModel = ProductDataModel(
     category = CATEGORY_CRISP
 )
 
-val baconLettuceTomatoProductDataModel = ProductDataModel(
+val baconLettuceTomatoProductDataModel = ProductModel(
     id = "51234",
     name = "Bacon Lettuce Tomato Sandwich",
     price = 2.5,

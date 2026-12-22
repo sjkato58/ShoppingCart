@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.domain.cart.usecases
 
-import com.mtfuji.sakura.data.shop.models.ProductDataModel
+import com.mtfuji.sakura.domain.shop.models.ProductModel
 
 interface AddProductToCartUseCase {
-    suspend fun execute(productDataModel: ProductDataModel, quantity: Int)
+    suspend fun execute(productModel: ProductModel, quantity: Int)
 }

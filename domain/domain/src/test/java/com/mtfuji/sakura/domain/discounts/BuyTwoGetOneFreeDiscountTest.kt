@@ -1,7 +1,7 @@
 package com.mtfuji.sakura.domain.discounts
 
-import com.mtfuji.sakura.data.cart.models.CartItemModel
-import com.mtfuji.sakura.data.test.appleProductDataModel
+import com.mtfuji.sakura.domain.cart.models.CartItemModel
+import com.mtfuji.sakura.domain.test.appleProductDataModel
 import com.mtfuji.sakura.domain.discounts.models.AppliedDiscountModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
