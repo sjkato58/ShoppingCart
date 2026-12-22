@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -25,14 +26,15 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(
     ":app",
-    ":modules:data",
-    ":modules:dataModels",
-    ":modules:dataTest",
-    ":modules:domain",
-    ":modules:domainModels",
-    ":modules:firebase",
-    ":modules:features:home",
-    ":modules:features:productlist",
-    ":modules:m3compose",
-    ":modules:utilities"
+    ":data:data",
+    ":data:data-base",
+    ":data:data-test",
+    ":domain:domain",
+    ":domain:domain-base",
+    ":domain:domain-test",
+    ":features:home",
+    ":features:productlist",
+    ":core:firebase",
+    ":core:ui",
+    ":core:utilities"
 )

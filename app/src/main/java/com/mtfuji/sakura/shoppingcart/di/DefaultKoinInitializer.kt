@@ -2,7 +2,7 @@ package com.mtfuji.sakura.shoppingcart.di
 
 import android.app.Application
 import com.mtfuji.sakura.data.cart.di.shoppingCartDataModule
-import com.mtfuji.sakura.data.di.cartDataModule
+import com.mtfuji.sakura.data.cart.di.cartDataModule
 import com.mtfuji.sakura.data.shop.di.shopDataModule
 import com.mtfuji.sakura.domain.di.cartUseCaseModule
 import com.mtfuji.sakura.domain.di.shopModule

@@ -1,8 +1,14 @@
 [versions]
+projectJvmTarget = "17"
+androidCompileSdk = "34"
+androidMinSdk = "24"
+androidTargetSdk = "34"
+
 agp = "8.12.3"
 firebaseBom = "33.6.0"
 kotlin = "2.0.0"
 coreKtx = "1.13.1"
+detekt = "1.23.1"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
@@ -68,4 +74,5 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrainsKotlinJvm" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+detekt-gradle-plugin = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 

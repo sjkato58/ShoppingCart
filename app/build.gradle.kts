@@ -1,49 +1,16 @@
-import com.android.build.gradle.BaseExtension
-
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.compose)
+    id("shoppingcart.android.application")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.google.services)
 }
 
-kotlin {
-    jvmToolchain(17)
-}
-
 android {
     namespace = "com.mtfuji.sakura.shoppingcart"
-    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.mtfuji.sakura.shoppingcart"
-        minSdk = 24
-        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-    buildFeatures {
-        compose = true
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    testOptions {
-        unitTests
     }
 }
 
@@ -68,17 +35,17 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     implementation(libs.material)
 
-    implementation(projects.modules.data)
-    implementation(projects.modules.dataModels)
-    implementation(projects.modules.domain)
-    implementation(projects.modules.domainModels)
-    implementation(projects.modules.firebase)
-    implementation(projects.modules.features.home)
-    implementation(projects.modules.features.productlist)
-    implementation(projects.modules.m3compose)
-    implementation(projects.modules.utilities)
+    implementation(projects.data.data)
+    implementation(projects.data.dataBase)
+    implementation(projects.domain.domain)
+    implementation(projects.domain.domainBase)
+    implementation(projects.core.firebase)
+    implementation(projects.features.home)
+    implementation(projects.features.productlist)
+    implementation(projects.core.ui)
+    implementation(projects.core.utilities)
 
-    testImplementation(libs.junit)
+    testImplementation(libs.junit.jupiter)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.kotlinx.coroutines.test)
 

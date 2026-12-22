@@ -1,7 +1,6 @@
 package com.mtfuji.sakura.shoppingcart.firebase
 
-/*
-import com.mtfuji.sakura.utilities.DispatcherProvider
+/*import com.mtfuji.sakura.utilities.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.test.StandardTestDispatcher
 
@@ -21,7 +20,9 @@ class InitFirebaseUseCaseImplTest {
 
     companion object {
         const val PRODUCT_LIST_KEY = "product_list"
-        const val PRODUCT_LIST_VALUE = "[{\"id\":\"12345\",\"name\":\"Apple\",\"price\":0.75,\"description\":\"Pink Lady, Single, Fresh and firm\",\"imageUrl\":\"misc\",\"category\":\"Fruit\"}]"
+        const val PRODUCT_LIST_VALUE = "[{\"id\":\"12345\",\"name\":\"Apple\",\"price\":0.75," +
+                "\"description\":\"Pink Lady, Single, Fresh and firm\",\"imageUrl\":\"misc\"," +
+                "\"category\":\"Fruit\"}]"
     }
 
     private val dummyDefault: Map<String, Any> = mapOf(
