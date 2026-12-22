@@ -1,6 +1,6 @@
 package com.mtfuji.sakura.features.productlist
 
-import org.junit.Test
+import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
 /**

@@ -10,8 +10,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.Before
-import org.junit.Test
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -33,7 +33,7 @@ class GetCartTotalCostUseCaseImplTest {
     private lateinit var repository: CartRepositoryImpl
     private lateinit var useCase: GetCartTotalCostUseCaseImpl
 
-    @Before
+    @BeforeEach
     fun setUp() {
         repository = CartRepositoryImpl(dispatcherProvider)
         useCase = GetCartTotalCostUseCaseImpl(

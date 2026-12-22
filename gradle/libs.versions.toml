@@ -1,4 +1,9 @@
 [versions]
+projectJvmTarget = "17"
+androidCompileSdk = "34"
+androidMinSdk = "24"
+androidTargetSdk = "34"
+
 agp = "8.12.3"
 firebaseBom = "33.6.0"
 kotlin = "2.0.0"

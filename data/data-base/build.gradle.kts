@@ -1,11 +1,6 @@
- plugins {
-    id("java-library")
-    alias(libs.plugins.jetbrains.kotlin.jvm)
+plugins {
+    id("shoppingcart.kotlin.jvm")
     alias(libs.plugins.kotlin.serialization)
-}
-
-kotlin {
-    jvmToolchain(17)
 }
 
 dependencies {

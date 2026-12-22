@@ -11,8 +11,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.Before
-import org.junit.Test
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -35,7 +35,7 @@ class AddProductToCartUseCaseImplTest {
     private lateinit var repository: CartRepositoryImpl
     private lateinit var usecase: AddProductToCartUseCaseImpl
 
-    @Before
+    @BeforeEach
     fun setUp() {
         repository = CartRepositoryImpl(dispatcherProvider)
         usecase = AddProductToCartUseCaseImpl(

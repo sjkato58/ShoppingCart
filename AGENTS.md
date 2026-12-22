@@ -7,6 +7,7 @@ This project is a modular Android/Kotlin shopping cart system with domain-driven
 - **Domain Layer**: Contains business logic for cart, shop, and discounts. Only one discount per product is allowed. See `domain/domain/`, `domain/domain-base/`, and `domain/domain-test/`.
 - **Data Layer**: Handles persistence and local data sources. See `data/data/`, `data/data-base/`, and `data/data-test/`.
 - **Features**: UI and feature modules (e.g., `home`, `productlist`) are in `features/`.
+- **Build Logic**: Shared Gradle convention plugins are defined in `build-logic/` and applied across modules.
 - **Firebase Integration**: Managed via `core/firebase/`, with Koin DI setup. See `FirebaseConfigManagerImpl.kt` and `InitFirebaseUseCaseImpl.kt`.
 - **Utilities**: Shared helpers and coroutine dispatchers in `core/utilities/`.
 

@@ -7,8 +7,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.Before
-import org.junit.Test
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
 import java.lang.Exception
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -35,7 +35,7 @@ class InitFirebaseUseCaseImplTest {
     private lateinit var firebaseConfigManager: DummyFirebaseConfigManager
     private lateinit var useCase: InitFirebaseUseCaseImpl
 
-    @Before
+    @BeforeEach
     fun setup() {
         firebaseConfigManager = DummyFirebaseConfigManager(dispatcherProvider)
         useCase = InitFirebaseUseCaseImpl(

@@ -1,6 +1,6 @@
 package com.mtfuji.sakura.m3compose
 
-import org.junit.Test
+import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
 /**
