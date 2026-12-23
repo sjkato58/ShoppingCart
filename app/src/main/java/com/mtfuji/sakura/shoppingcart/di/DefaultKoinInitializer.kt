@@ -6,6 +6,7 @@ import com.mtfuji.sakura.data.cart.di.cartDataModule
 import com.mtfuji.sakura.data.shop.di.shopDataModule
 import com.mtfuji.sakura.domain.di.cartUseCaseModule
 import com.mtfuji.sakura.domain.di.shopModule
+import com.mtfuji.sakura.features.productlist.di.productListModule
 import com.mtfuji.sakura.firebase.di.fireBaseConfigModule
 import com.mtfuji.sakura.home.di.homeModule
 import com.mtfuji.sakura.utilities.di.coroutineModule
@@ -30,7 +31,7 @@ object DefaultKoinInitializer: KoinInitializer {
                 fireBaseConfigModule,
                 componentsModule,
                 homeModule,
-                com.mtfuji.sakura.features.productlist.di.productListModule
+                productListModule
             )
         }
     }
